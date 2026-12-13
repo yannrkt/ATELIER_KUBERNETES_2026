@@ -32,9 +32,10 @@
 ## Exercice 4 — Déclaratif
 
 7. Quelle différence entre `kubectl create` et `kubectl apply` ?
-   >
+   > La commande kubectl create permet de créer une ressource Kubernetes et échoue généralement si elle existe déjà. La commande kubectl apply permet de créer ou de mettre à jour une ressource à partir d'une configuration déclarative, notamment un fichier YAML.
+
 8. À quoi sert le `selector` d'un Service ? Que se passe-t-il s'il ne correspond à aucun pod ?
-   >
+   > Le selector permet au Service d'identifier les pods auxquels il doit transmettre le trafic grâce à leurs labels. Si aucun pod ne correspond au selector, le Service existe toujours mais ne dispose d'aucune destination vers laquelle transmettre les requêtes.
 
 ## Exercice 5 — Scaling & mises à jour
 
