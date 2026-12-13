@@ -25,9 +25,9 @@
 ## Exercice 3 — Modifier un conteneur en direct
 
 5. Après suppression du pod, votre message « Bienvenue... » a-t-il survécu ? Pourquoi ?
-   >
+   > Non, le message personnalisé a disparu et la page Nginx originale est revenue. La modification du fichier index.html était stockée dans le système de fichiers du conteneur supprimé. Kubernetes a recréé un nouveau pod à partir de l'image Nginx originale, sans conserver cette modification.
 6. Pourquoi le `port-forward` a-t-il cessé de fonctionner après la suppression du pod ?
-   >
+   > Le port-forward établit un tunnel vers un pod précis, même lorsqu'on utilise un Service. Lorsque ce pod est supprimé, le tunnel est interrompu. Il faut relancer la commande pour établir une connexion vers le nouveau pod.
 
 ## Exercice 4 — Déclaratif
 
