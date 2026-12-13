@@ -18,9 +18,9 @@
 ## Exercice 2 — Premier déploiement
 
 3. Quels objets Kubernetes ont été créés par `kubectl create deployment` ? (indice : `kubectl get all`)
-   >
+   >> La commande kubectl create deployment crée un Deployment, qui crée à son tour un ReplicaSet et un Pod exécutant Nginx. La commande kubectl expose crée ensuite un Service de type ClusterIP permettant d'accéder à l'application.
 4. Vous avez supprimé le pod `web-...` : que s'est-il passé, et pourquoi ?
-   >
+   > Après la suppression du pod , Kubernetes a automatiquement créé un nouveau pod. Le ReplicaSet maintient le nombre de réplicas demandé par le Deployment, qui est de 1. C'est le mécanisme d'auto-réparation de Kubernetes.
 
 ## Exercice 3 — Modifier un conteneur en direct
 
