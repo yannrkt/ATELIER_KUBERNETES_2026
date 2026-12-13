@@ -2,17 +2,18 @@
 
 > Complétez ce fichier au fil de l'atelier, puis faites un commit et un push (voir la section « Rendu » du README).
 
-**Nom / Prénom :**
-**Groupe :**
+**Nom / Prénom :**Boultache Yann
+**Groupe :**Groupe de Boultache Yann
 
 ---
 
 ## Exercice 1 — Cluster
 
 1. Combien de nœuds affiche `kubectl get nodes` ? Quel est le rôle de chacun ?
-   >
+   > La commande affiche 3 nœuds : un master (k3d-lab-server-0) qui administre le cluster Kubernetes et deux workers (k3d-lab-agent-0 et k3d-lab-agent-1) qui exécutent les applications.
+
 2. Que montre `docker ps` ? Qu'est-ce qu'un « nœud » dans k3d, concrètement ?
-   >
+   >La commande affiche 4 conteneurs Docker : le master, les deux workers et le load balancer. Dans k3d, un nœud Kubernetes est concrètement un conteneur Docker exécutant k3s. Le load balancer permet d'accéder au cluster, mais n'est pas un nœud Kubernetes.
 
 ## Exercice 2 — Premier déploiement
 
