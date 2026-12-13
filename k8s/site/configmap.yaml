@@ -13,6 +13,6 @@ data:
     <body>
       <h1>Bienvenue sur le site de Yann Boultache</h1>
       <p>Groupe de Boultache Yann</p>
-      <p>Servi par Kubernetes.</p>
+      <p>Servi par Kubernetes - Version 2.</p>
     </body>
     </html>

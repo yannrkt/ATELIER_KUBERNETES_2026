@@ -41,12 +41,19 @@
 
 9. Sur quels nœuds se trouvent vos 3 réplicas ? Collez la sortie de `kubectl get pods -l app=site -o wide`.
    ```
+ Les trois réplicas sont répartis sur les trois nœuds du cluster : le master et les deux workers.
 
    ```
+   NAME                   READY   STATUS    RESTARTS   AGE   IP          NODE               NOMINATED NODE   READINESS GATES
+   site-66dd56fff-6f7nt    1/1     Running   0          45s   10.42.1.6   k3d-lab-agent-1    <none>           <none>
+   site-66dd56fff-99q9d    1/1     Running   0          6s    10.42.0.6   k3d-lab-agent-0    <none>           <none>
+   site-66dd56fff-dl2lv    1/1     Running   0          6s    10.42.2.8   k3d-lab-server-0   <none>           <none>
+   ```
+   ```
 10. Avec l'image `nginx:9.99`, quel statut avait le pod ? Quelle commande vous a donné la cause ?
-    >
+    >Le pod est passé en statut ErrImagePull puis ImagePullBackOff car Kubernetes ne parvenait pas à télécharger l'image nginx:9.99. La commande kubectl describe pod -l app=site a permis d'identifier le problème.
 11. Pendant la panne, le site restait-il accessible ? Pourquoi ?
-    >
+    >Oui, le site restait accessible. Les trois anciens pods utilisant Nginx 1.28 continuaient de fonctionner. Kubernetes ne les supprimait pas car le nouveau podn'était pas disponible. Le Service continuait donc de transmettre le trafic aux pods opérationnels.
 
 ## Exercice 6 — Portainer & Mario
 
